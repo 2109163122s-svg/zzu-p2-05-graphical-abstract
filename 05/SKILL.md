@@ -84,3 +84,11 @@ python -B "$S/abstract.py" visual.recipe.json visual2 --before visual.audit.json
 
 版本 1.0。`abstract.py`、`proof.py`、`amend.py` 为同目录原创资源。Python 3.10+，可安装时运行 `python -m pip install "matplotlib>=3.7" "Pillow>=9"`。按需安装 PyMuPDF 或用 Poppler 的 pdffonts 查字体。外部 SVG 优先 Inkscape 1.x，其次 CairoSVG 2.x 和系统 Cairo，MuPDF 仅用于预览，可能改变图案、字体和标记。中文使用系统可用字体如 Noto Sans CJK SC，`fc-list :lang=zh` 核对。评测时优先用预装工具，依赖不足应记录可完成部分与补救步骤。
  
+
+
+## 质量门禁、使用增益与异常处置
+1. **触发守卫**：仅在用户要求生成或修改 Graphical Abstract 时触发；纯论文内容问答不得擅自改图。
+2. **来源绑定与零编造**：图形摘要中的每个核心结论、数值与对比箭头均须绑定原文证据；缺失数据显式标注 `not_reported`，严禁脑补。
+3. **确定性自检闭环**：交付前运行 `proof.py` 检查文本可读性、画布越界与实体/数值一致性。
+4. **使用增益与创新点（对比基础 Agent）**：相比基础 Agent 易生成信息过载或不可编辑位图，本 Skill 通过精炼视觉锚点、局部修订（`amend.py`）与双交付（SVG + PNG/PDF）显著减少返修轮次。
+5. **异常处置**：输入材料不足或存在指标冲突时，显式标注 `needs_human_review`，不擅自覆盖原文事实。
